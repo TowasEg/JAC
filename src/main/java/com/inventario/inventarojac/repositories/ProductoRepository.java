@@ -1,0 +1,8 @@
+package com.inventario.inventarojac.repositories;
+
+import com.inventario.inventarojac.entities.Producto;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProductoRepository extends JpaRepository<Producto, Integer> {
+    boolean existsByCodigo(String codigo);
+}

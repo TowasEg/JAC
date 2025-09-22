@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.inventario.inventarojac.controller.MainController"
+            prefHeight="600.0" prefWidth="800.0">
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #f0f0f0; -fx-padding: 10;">
+            <Label text="Inventario JAC" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Nuevo Producto" onAction="#nuevoProducto"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane>
+            <Tab text="Productos" closable="false">
+                <TableView fx:id="tablaProductos">
+                    <columns>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                        <TableColumn fx:id="colStock" text="Stock Actual" prefWidth="100"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                        <TableColumn fx:id="colUbicacion" text="Ubicación" prefWidth="150"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No hay productos registrados"/>
+                    </placeholder>
+                </TableView>
+            </Tab>
+            <Tab text="Movimientos" closable="false">
+                <TableView fx:id="tablaMovimientos">
+                    <columns>
+                        <TableColumn fx:id="colMovFecha" text="Fecha" prefWidth="120"/>
+                        <TableColumn fx:id="colMovProducto" text="Producto" prefWidth="150"/>
+                        <TableColumn fx:id="colMovTipo" text="Tipo" prefWidth="100"/>
+                        <TableColumn fx:id="colMovCantidad" text="Cantidad" prefWidth="80"/>
+                        <TableColumn fx:id="colMovResponsable" text="Responsable" prefWidth="150"/>
+                        <TableColumn fx:id="colMovObservacion" text="Observación" prefWidth="200"/>
+                    </columns>
+                </TableView>
+            </Tab>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10;">
+            <Button fx:id="btnEntrada" text="Registrar Entrada" onAction="#registrarEntrada"/>
+            <Button fx:id="btnSalida" text="Registrar Salida" onAction="#registrarSalida"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
